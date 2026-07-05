@@ -23,7 +23,7 @@ const Contact = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-10">
           {/* Contact Details */}
           <div className="md:col-span-2 space-y-6">
             <div className="bg-slate-900/40 p-6 rounded-2xl border border-slate-900 space-y-4">
