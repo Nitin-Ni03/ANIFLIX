@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { faqData } from "../../data/data";
 
-const FqaSection = () => {
+const FaqSection = () => {
   const [openFaq, setOpenFaq] = useState(null);
   const [email, setEmail] = useState("");
 
@@ -26,15 +26,15 @@ const FqaSection = () => {
         {faqData.map((faq, index) => (
           <div
             key={index}
-            lassName="bg-slate-900 border border-slate-800/80 rounded-xl overflow-hidden transition-all"
+            className="bg-slate-900 border border-slate-800/80 rounded-xl overflow-hidden transition-all"
           >
             <button
               className="w-full px-6 py-5 flex items-center justify-between text-left font-semibold text-base sm:text-lg hover:bg-slate-800/50  transition-colors focus:outline-none"
-              onclick={() => toggleFaq(index)}
+              onClick={() => toggleFaq(index)}
             >
               <span>{faq.question}</span>
               <span
-                className={`text-orange-500 font-bold transition-transform duration-300 text-xl ${openFaq === index ? "rotate" - 45 : ""}`}
+                className={`text-orange-500 font-bold transition-transform duration-300 text-xl ${openFaq === index ? "rotate-45" : ""}`}
               >
                 +
               </span>
@@ -92,4 +92,4 @@ const FqaSection = () => {
     </section>
   );
 };
-export default FqaSection;
+export default FaqSection;
