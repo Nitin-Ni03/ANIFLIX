@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { faqData } from "../../data/data";
 
 const FaqSection = () => {
+  const navigate = useNavigate();
   const [openFaq, setOpenFaq] = useState(null);
   const [email, setEmail] = useState("");
 
