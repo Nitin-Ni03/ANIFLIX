@@ -22,7 +22,7 @@ const Navbar = () => {
             <div className="hidden md:ml-10 md:flex md:space-x-8">
               <Link
                 to="/"
-                className={`inline-flex items-center px-1 pt-1 border-b-2 text-sm font-semibold transition-all ${
+                className={`inline-flex items-center px-3 pt-1 border-b-2 text-sm font-semibold transition-all ${
                   isActive("/")
                     ? "border-orange-500 text-orange-500"
                     : "border-transparent text-slate-300 hover:text-white hover:border-slate-700"
