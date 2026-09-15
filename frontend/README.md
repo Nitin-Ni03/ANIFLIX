@@ -1,84 +1,88 @@
-# ANIFLIX Frontend
+# ANIFLIX
 
-A React + Vite frontend for the ANIFLIX anime listing site. This UI uses React Router for navigation and Tailwind CSS for styling.
+ANIFLIX is a responsive anime discovery frontend built with React and Vite. It presents a curated catalog of popular anime, project information, contact details, and a sign-in interface in a dark, mobile-friendly UI.
 
-## Overview
+> This repository contains the frontend only. The catalog, FAQ content, contact form, and sign-in screen currently use local/static data and are not connected to a backend or authentication provider.
 
-ANIFLIX is a frontend application that showcases anime content in a clean, responsive layout. It includes a home page with featured anime cards, an about section, a contact form, and a sign-in page.
+## Features
 
-The application is built with:
+- Responsive anime catalog with ratings, release years, episode counts, and poster artwork
+- Client-side navigation between the main app pages
+- Home page sections for featured anime, product features, and FAQs
+- About, Contact, and Sign In views
+- Reusable React components for navigation, footer content, cards, forms, and page sections
+- Tailwind CSS styling with Vite integration
 
-- React 18
-- Vite for fast local development and optimized builds
-- Tailwind CSS for utility-first styling
-- React Router DOM for client-side navigation
-- ESLint for code quality and consistency
+## Tech stack
 
-## Key Features
+- React 19
+- Vite 8
+- React Router DOM 7
+- Tailwind CSS 4
+- ESLint 10
 
-- Client-side routing with `react-router-dom`
-- Tailwind CSS utility styling with Vite integration
-- Responsive layout for desktop and mobile views
-- Modular component structure in `src/components`
-- Static project data in `src/data/data.js`
-- Reusable page templates for Home, About, Contact, and Sign In
+## Routes
+
+| Path | Page |
+| --- | --- |
+| `/` | Home page and anime catalog |
+| `/about` | About ANIFLIX |
+| `/contact` | Contact form and support information |
+| `/sign-in` | Sign-in interface |
 
 ## Project structure
 
-- `src/main.jsx` — application entry point
-- `src/App.jsx` — main app shell and layout
-- `src/routes/AppRoutes.jsx` — route definitions and page mappings
-- `src/pages` — page-level views for routing
-- `src/components` — reusable UI and section components
-- `src/styles/index.css` — global styles and Tailwind imports
-- `src/data/data.js` — sample anime content and static data
+```text
+src/
+├── components/       Reusable page and UI components
+├── data/             Local anime and FAQ data
+├── pages/            Route-level page components
+├── routes/           React Router configuration
+├── styles/           Global styles and Tailwind entry point
+├── App.jsx           Browser router and application shell
+└── main.jsx          Application entry point
+```
 
-## Available pages
+Anime artwork is stored in `src/assets`, and static public files are stored in `public`.
 
-- **Home** — anime cards, features section, FAQ and landing content
-- **About** — information about the ANIFLIX project
-- **Contact** — contact form and support details
-- **Sign In** — user sign-in page layout
+## Getting started
 
-## Local development
+### Prerequisites
 
-To run the project locally:
+- Node.js 20 or newer
+- npm
+
+### Install and run
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open the local URL shown by Vite in your browser.
+Open the local URL printed by Vite, usually `http://localhost:5173`.
+
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create a production build in `dist` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint across the project |
 
 ## Production build
-
-To build the app for production:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Scripts
+The generated `dist` directory can be deployed to any static hosting provider configured for a single-page application. Configure the host to serve `index.html` for client-side routes.
 
-- `npm install` — install dependencies
-- `npm run dev` — start local development server
-- `npm run build` — create a production-ready build
-- `npm run preview` — preview the production build locally
-- `npm run lint` — run ESLint checks
+## Contributing
 
-## Contribution
-
-If you want to extend the frontend:
-
-1. Add new components under `src/components`
-2. Add new page views under `src/pages`
-3. Update routes in `src/routes/AppRoutes.jsx`
-4. Add or modify data in `src/data/data.js`
-
-## Notes
-
-- This repository contains only the frontend for ANIFLIX.
-- A backend or API integration is not included.
-- Make sure Node.js and npm are installed before running commands.
+1. Create or update reusable UI in `src/components`.
+2. Add route-level views in `src/pages`.
+3. Register new routes in `src/routes/AppRoutes.jsx`.
+4. Update local catalog or FAQ content in `src/data/data.js`.
+5. Run `npm run lint` and `npm run build` before opening a pull request.
