@@ -40,6 +40,7 @@ const Footer = () => {
             <h4 className="text-white font-semibold mb-4 text-sm tracking-wider uppercase">Navigation</h4>
             <ul className="space-y-2 text-sm">
               <li><Link to="/" className="hover:text-orange-500 transition-colors">Home</Link></li>
+              <li><Link to="/anime/1" className="hover:text-orange-500 transition-colors">Anime</Link></li>
               <li><Link to="/about" className="hover:text-orange-500 transition-colors">About Us</Link></li>
               <li><Link to="/contact" className="hover:text-orange-500 transition-colors">Contact</Link></li>
               <li><Link to="/sign-in" className="hover:text-orange-500 transition-colors">Sign In</Link></li>
