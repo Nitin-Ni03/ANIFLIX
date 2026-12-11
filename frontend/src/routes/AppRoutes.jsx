@@ -5,6 +5,7 @@ import Home from '../pages/Home';
 import SignIn from '../pages/SignIn';
 import ContactPage from '../pages/ContactPage';
 import AboutPage from '../components/about/AboutPage';
+import AnimeProductPage from '../pages/AnimeProductPage';
 
 const AppRoutes = () => {
     return (
@@ -14,6 +15,8 @@ const AppRoutes = () => {
             <main className="grow">
                 <Routes>
                     <Route path="/" element={<Home />} />
+                    <Route path="/anime" element={<AnimeProductPage />} />
+                    <Route path="/anime/:id" element={<AnimeProductPage />} />
                     <Route path="/about" element={<AboutPage />} />
                     <Route path="/contact" element={<ContactPage />} />
                     <Route path="/sign-in" element={<SignIn />} />
