@@ -5,7 +5,10 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
 
-  const isActive = (path) => location.pathname === path;
+  const isActive = (path) =>
+    path === "/anime"
+      ? location.pathname.startsWith("/anime")
+      : location.pathname === path;
 
   return (
     <nav className="fixed top-0 left-0 w-full bg-slate-950/80 backdrop-blur-md border-b border-slate-900 z-50 transition-all duration-300 text-white">
@@ -29,6 +32,16 @@ const Navbar = () => {
                 }`}
               >
                 Home
+              </Link>
+              <Link
+                to="/anime/1"
+                className={`inline-flex items-center px-1 pt-1 border-b-2 text-sm font-semibold transition-all ${
+                  isActive("/anime")
+                    ? "border-orange-500 text-orange-500"
+                    : "border-transparent text-slate-300 hover:text-white hover:border-slate-700"
+                }`}
+              >
+                Anime
               </Link>
               <Link
                 to="/about"
@@ -126,6 +139,17 @@ const Navbar = () => {
             }`}
           >
             Home
+          </Link>
+          <Link
+            to="/anime/1"
+            onClick={() => setIsOpen(false)}
+            className={`block pl-3 pr-4 py-2 border-l-4 text-base font-semibold ${
+              isActive("/anime")
+                ? "border-orange-500 text-orange-500 bg-orange-500/5"
+                : "border-transparent text-slate-300 hover:text-white hover:bg-slate-900"
+            }`}
+          >
+            Anime
           </Link>
           <Link
             to="/about"
