@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { animeList } from "../../data/data";
 
 const Animecard = () => {
@@ -9,7 +10,7 @@ const Animecard = () => {
             Trending Anime Series
           </h2>
           <p className="text-sm text-slate-400 mt-1">
-            Our most-watched shows this week
+            Click any series to explore seasons, watch sequence &amp; characters
           </p>
         </div>
         <div className="flex gap-2">
@@ -24,9 +25,10 @@ const Animecard = () => {
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-9 gap-4">
         {animeList.map((anime) => (
-          <div
+          <Link
             key={anime.id}
-            className="group relative bg-slate-900 rounded-xl overflow-hidden shadow-md border border-slate-800/60 hover:border-orange-500/90 transition-all duration-400 hover:-translate-y-1.5 cursor-pointer"
+            to={`/anime/${anime.id}`}
+            className="group relative bg-slate-900 rounded-xl overflow-hidden shadow-md border border-slate-800/60 hover:border-orange-500/90 transition-all duration-400 hover:-translate-y-1.5 cursor-pointer block"
           >
             <div className="aspect-3/4 overflow-hidden">
               <img
@@ -35,7 +37,7 @@ const Animecard = () => {
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </div>
-            <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3">
+            <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-950/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3">
               <h3 className="font-bold text-xs sm:text-sm line-clamp-1 text-white">
                 {anime.title}
               </h3>
@@ -47,6 +49,9 @@ const Animecard = () => {
               </div>
               <div className="text-[9px] text-slate-400 mt-0.5">
                 {anime.episodes} Episodes
+              </div>
+              <div className="text-[10px] font-bold text-orange-400 mt-1.5">
+                Details →
               </div>
             </div>
             {/* Fallback label for touch devices or default state */}
@@ -61,7 +66,7 @@ const Animecard = () => {
                 <span>{anime.episodes} Ep</span>
               </div>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </section>
